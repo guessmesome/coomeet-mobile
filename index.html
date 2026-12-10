@@ -1,31 +1,26 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#EEF1FF">
-  <meta name="description" content="Coomeet onboarding">
-  <title>Coomeet</title>
+  <meta name="description" content="Preview translated text messages in CooMeet video chat">
+  <title>CooMeet</title>
   <link rel="icon" type="image/svg+xml" href="assets/figma/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=20261017-offer-pop-v21">
+  <link rel="stylesheet" href="styles.css?v=2-postcard-r1">
   <script src="config.js?v=20261017-premium-v18" defer></script>
   <script src="funnel-stream.js?v=2" defer></script>
+  <script src="app.js?v=2-postcard-r1" defer></script>
   <script src="analytics.js?v=20261120-ready" defer></script>
   <script src="redirect.js?v=20261006-login-funnel-v14" defer></script>
-  <script src="app.js?v=20261116-stream" defer></script>
 </head>
 <body>
-  <main class="phone" aria-label="Coomeet introduction">
+  <main class="phone">
     <header class="header">
-      <a class="brand" href="#1" aria-label="Coomeet home">
-        <img class="brand-logo" src="assets/figma/logo.svg" width="160" height="32" alt="">
-      </a>
-      <span class="online-count" title="Illustrative online count"><i class="online-dot"></i><span id="online">1.2K</span> online</span>
+      <img class="brand" src="assets/figma/logo.svg" alt="CooMeet" width="143" height="29">
+      <div class="progress" role="progressbar" aria-label="Your progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><i></i><i></i><i></i><i></i></div>
     </header>
-    <nav class="progress" aria-label="Your progress" hidden></nav>
-    <section id="screen" class="screen" aria-live="polite"></section>
-    <footer id="footer" class="footer"></footer>
+    <section id="screen"></section>
   </main>
-  <div id="announcement" class="sr-only" role="status"></div>
 </body>
 </html>
