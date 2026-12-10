@@ -1,31 +1,196 @@
 <!doctype html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#EEF1FF">
-  <meta name="description" content="Coomeet onboarding">
-  <title>Coomeet</title>
-  <link rel="icon" type="image/svg+xml" href="assets/figma/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=20261017-offer-pop-v21">
-  <script src="config.js?v=20261017-premium-v18" defer></script>
-  <script src="funnel-stream.js?v=2" defer></script>
-  <script src="analytics.js?v=20261120-ready" defer></script>
-  <script src="redirect.js?v=20261006-login-funnel-v14" defer></script>
-  <script src="app.js?v=20261116-stream" defer></script>
-</head>
-<body>
-  <main class="phone" aria-label="Coomeet introduction">
-    <header class="header">
-      <a class="brand" href="#1" aria-label="Coomeet home">
-        <img class="brand-logo" src="assets/figma/logo.svg" width="160" height="32" alt="">
-      </a>
-      <span class="online-count" title="Illustrative online count"><i class="online-dot"></i><span id="online">1.2K</span> online</span>
-    </header>
-    <nav class="progress" aria-label="Your progress" hidden></nav>
-    <section id="screen" class="screen" aria-live="polite"></section>
-    <footer id="footer" class="footer"></footer>
-  </main>
-  <div id="announcement" class="sr-only" role="status"></div>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#EEF1FF">
+    <title>CooMeet Premium</title>
+    <link rel="icon" href="assets/figma/logo-mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/final/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script defer src="funnel-stream.js?v=2"></script>
+    <script defer src="config.js?v=2"></script>
+    <script defer src="analytics.js?v=20261120-ready"></script>
+    <script defer src="redirect.js?v=20261006-login-funnel-v14"></script>
+    <script defer src="app.js?v=2"></script>
+  </head>
+  <body>
+    <main class="phone">
+      <header>
+        <img src="assets/figma/logo.svg" width="135" height="27" alt="CooMeet">
+        <div class="header-actions">
+          <button type="button" id="back" aria-label="Back" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <div class="progress" role="progressbar" aria-label="Your progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <i class="lit"></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+      </header>
+      <section class="panel" id="priority" aria-labelledby="priority-title">
+        <div class="art first-art">
+          <div class="drawing" aria-hidden="true">
+            <i class="orbit"></i>
+            <i class="glint g1"></i>
+            <i class="glint g2"></i>
+            <i class="glint g3"></i>
+            <div class="cam-object">
+              <i class="cam-lens"></i>
+              <div class="cam-body">
+                <i></i>
+              </div>
+            </div>
+            <div class="bubble-object">
+              <b></b>
+              <b></b>
+              <b></b>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <h1 id="priority-title" tabindex="-1">What makes a good <em>video chat</em> for you?</h1>
+          <p>Pick what matters most when meeting someone new</p>
+        </div>
+        <div class="choices">
+          <span class="eyebrow">Choose one</span>
+          <button class="choice understand" data-answer="understand" type="button">
+            <span class="choice-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9.5h8m-8 3h5"/></svg>
+            </span>
+            <span>Understand each other</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button class="choice reconnect" data-answer="reconnect" type="button">
+            <span class="choice-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></svg>
+            </span>
+            <span>Meet again</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+      <section class="panel" id="understand" aria-labelledby="understand-title" hidden>
+        <div class="art photo-art language">
+          <div class="photo-mount">
+            <img loading="lazy" src="assets/preview/translation.webp" alt="Woman in a cherry-print blouse">
+          </div>
+          <div class="speech-mini">
+            <b></b>
+            <b></b>
+            <b></b>
+          </div>
+          <div class="language-tag">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12M8 3v3m3 0c0 5-3 8-8 10m1-7c1 3 3 5 7 7m2 4 4-11 4 11m-6.5-4h5"/></svg>
+          </div>
+          <i class="glint g1"></i>
+        </div>
+        <div class="copy">
+          <span class="badge">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12M8 3v3m3 0c0 5-3 8-8 10m1-7c1 3 3 5 7 7m2 4 4-11 4 11m-6.5-4h5"/></svg>
+            <span>Translated messages</span>
+          </span>
+          <h1 id="understand-title" tabindex="-1">You want the words to <em>come easily</em></h1>
+          <p>Automatic text translation helps you keep a conversation going</p>
+        </div>
+        <button id="understand-next" class="cta" type="button">See my Premium preview
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </section>
+      <section class="panel" id="reconnect" aria-labelledby="reconnect-title" hidden>
+        <div class="art photo-art contact">
+          <div class="photo-mount">
+            <img loading="lazy" src="assets/preview/contacts.webp" alt="Woman wearing a white cardigan">
+          </div>
+          <div class="contact-tab">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></svg>
+          </div>
+          <i class="glint g1"></i>
+        </div>
+        <div class="copy">
+          <span class="badge">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></svg>
+            <span>Saved contacts</span>
+          </span>
+          <h1 id="reconnect-title" tabindex="-1">You want a way to <em>meet again</em></h1>
+          <p>Save a woman to your contacts after a conversation you enjoy</p>
+        </div>
+        <button id="reconnect-next" class="cta" type="button">See my Premium preview
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </section>
+      <section class="panel" id="recap" aria-labelledby="recap-title" hidden>
+        <div class="art book-art">
+          <div class="drawing" aria-hidden="true">
+            <i class="orbit"></i>
+            <i class="glint g1"></i>
+            <i class="glint g2"></i>
+            <i class="glint g3"></i>
+            <div class="open-book">
+              <i class="page left-page">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="13" height="13" rx="3.5"/><path d="m16 10 5-3v10l-5-3"/></svg>
+              </i>
+              <i class="page right-page">
+                <span class="book-ribbon">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9.5h8m-8 3h5"/></svg>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></svg>
+                </span>
+              </i>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <span class="badge recap-badge">
+            <span id="recap-icon"></span>
+            <span id="recap-feature"></span>
+          </span>
+          <h1 id="recap-title" tabindex="-1">Your CooMeet <em>Premium</em> preview</h1>
+          <p>Private video chats with verified women</p>
+        </div>
+        <button id="recap-next" class="cta" type="button">View the 3-day trial
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </section>
+      <section class="panel" id="offer" aria-labelledby="offer-title" hidden>
+        <div class="art letter-art">
+          <div class="drawing" aria-hidden="true">
+            <i class="orbit"></i>
+            <i class="glint g1"></i>
+            <i class="glint g2"></i>
+            <i class="glint g3"></i>
+            <div class="letter">
+              <i class="paper"></i>
+              <i class="paper-ribbon"></i>
+              <i class="pocket"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <h1 id="offer-title" tabindex="-1">Take your <em>next step</em></h1>
+          <p>Use your email to skip the full sign-up form and see your 3-day trial terms</p>
+        </div>
+        <form id="email-form" novalidate>
+          <div class="discount">
+            <span id="discount-title">50% off</span>
+            <span id="offer-clock" role="timer" aria-label="Discount time remaining">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+              <span id="offer-time">15:00</span>
+            </span>
+          </div>
+          <label for="email">My email</label>
+          <div class="input-wrap">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" enterkeyhint="go" maxlength="254" required aria-describedby="email-error">
+          </div>
+          <p id="email-error" class="error" role="alert" hidden></p>
+          <button type="submit" class="cta" id="next">
+            <span id="submit-label">See my trial terms</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+      </section>
+    </main>
+  </body>
 </html>

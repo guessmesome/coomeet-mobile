@@ -29,3 +29,16 @@ window.COOMEET_CONFIG = {
     laura: 'assets/profiles/laura.webp'
   }
 };
+
+// Share the stream opened by analytics.js with the priority question.
+if (window.FunnelStream) {
+  const init = window.FunnelStream.init;
+  window.FunnelStream.init = function (options) {
+    const stream = init(options);
+    window.COOMEET_CONFIG.trackPriority = value => stream.track('answer', {
+      sc: 'priority', el: 'priority_option', val: value
+    });
+    window.FunnelStream.init = init;
+    return stream;
+  };
+}
