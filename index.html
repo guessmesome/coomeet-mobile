@@ -1,31 +1,120 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#EEF1FF">
-  <meta name="description" content="Coomeet onboarding">
-  <title>Coomeet</title>
+  <meta name="description" content="Preview one-to-one video dating on CooMeet">
+  <title>CooMeet · Video dating</title>
   <link rel="icon" type="image/svg+xml" href="assets/figma/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=20261017-offer-pop-v21">
+  <link rel="preload" as="image" href="assets/previews/example-01.jpg">
+  <link rel="stylesheet" href="styles.css?v=2-call-preview">
   <script src="config.js?v=20261017-premium-v18" defer></script>
   <script src="funnel-stream.js?v=2" defer></script>
   <script src="analytics.js?v=20261120-ready" defer></script>
   <script src="redirect.js?v=20261006-login-funnel-v14" defer></script>
-  <script src="app.js?v=20261116-stream" defer></script>
+  <script src="app.js?v=2-call-preview" defer></script>
 </head>
 <body>
-  <main class="phone" aria-label="Coomeet introduction">
-    <header class="header">
-      <a class="brand" href="#1" aria-label="Coomeet home">
-        <img class="brand-logo" src="assets/figma/logo.svg" width="160" height="32" alt="">
-      </a>
-      <span class="online-count" title="Illustrative online count"><i class="online-dot"></i><span id="online">1.2K</span> online</span>
-    </header>
-    <nav class="progress" aria-label="Your progress" hidden></nav>
-    <section id="screen" class="screen" aria-live="polite"></section>
-    <footer id="footer" class="footer"></footer>
-  </main>
-  <div id="announcement" class="sr-only" role="status"></div>
+<main class="phone">
+  <header class="mast">
+    <button id="back" type="button" aria-label="Go back" hidden><i class="chevron"></i></button>
+    <img class="logo" src="assets/figma/logo.svg" alt="CooMeet" width="160" height="32">
+    <span class="promise"><i class="check" aria-hidden="true"></i>Verified women <b>18+</b></span>
+  </header>
+
+  <section class="page" id="clip" aria-labelledby="clip-title">
+    <div class="copy">
+      <span class="eyebrow"><i class="camera-icon"></i>Video preview</span>
+      <h1 id="clip-title" tabindex="-1">A face, a smile,<br><em>a conversation</em></h1>
+      <p>A preview of one-to-one video dating on CooMeet</p>
+    </div>
+    <div class="monitor clip-monitor">
+      <div class="frame-mark" aria-hidden="true"></div>
+      <div class="preview-index" aria-label="Preview 1 of 2"><b>01</b><i></i>02</div>
+      <div class="movie-frame">
+        <img id="first-frame" src="assets/previews/example-01.jpg" width="288" height="512" alt="">
+        <video id="movie" muted playsinline loop preload="none" poster="assets/previews/example-01.jpg" data-src="assets/previews/example-01.mp4" aria-label="Recorded video preview"></video>
+        <div class="playback"><button id="play" type="button" aria-label="Play preview"><i></i></button><span class="timeline"><i></i></span><span id="duration">0:11</span></div>
+      </div>
+      <i class="ruler" aria-hidden="true"></i>
+    </div>
+    <div class="actions">
+      <button class="cta" id="clip-next" data-go="3">How calls work<i class="arrow"></i></button>
+      <button class="secondary" id="another-preview" data-go="2">Another preview<i class="chevron"></i></button>
+    </div>
+  </section>
+
+  <section class="page" id="still" aria-labelledby="still-title" hidden>
+    <div class="monitor still-monitor">
+      <div class="frame-mark" aria-hidden="true"></div>
+      <div class="preview-index" aria-label="Preview 2 of 2"><b>02</b><i></i>02</div>
+      <div class="still-frame"><img src="assets/previews/example-02.webp" width="502" height="610" alt="Portrait of a dark-haired woman in a black top" loading="lazy"></div>
+      <i class="ruler" aria-hidden="true"></i>
+    </div>
+    <div class="copy">
+      <span class="eyebrow"><i class="photo-icon"></i>Profile preview</span>
+      <h1 id="still-title" tabindex="-1">Every introduction<br><em>is different</em></h1>
+      <p>CooMeet pairs you with a verified woman for a private video chat</p>
+    </div>
+    <div class="actions"><button class="cta" id="still-next" data-go="3">How calls work<i class="arrow"></i></button></div>
+  </section>
+
+  <section class="page" id="call_guide" aria-labelledby="guide-title" hidden>
+    <div class="copy">
+      <span class="eyebrow"><i class="camera-icon"></i>How matching works</span>
+      <h1 id="guide-title" tabindex="-1">One call, just<br><em>the two of you</em></h1>
+      <p>Your chat partner is matched when you start a call on CooMeet</p>
+    </div>
+    <div class="monitor match-monitor" role="img" aria-label="Two camera frames connected for a one-to-one call">
+      <div class="frame-mark"></div>
+      <div class="connection">
+        <div class="cam-tile near"><i class="tile-corners"></i><i class="avatar"></i><i class="camera-icon tile-tag"></i></div>
+        <div class="bridge"><i></i></div>
+        <div class="cam-tile far"><i class="tile-corners"></i><i class="avatar"></i><i class="tile-check check"></i></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="cta" id="guide-next" data-go="5">See trial details<i class="arrow"></i></button>
+      <button class="secondary" id="more-tools" data-go="4">What can I do during a call?<i class="chevron"></i></button>
+    </div>
+  </section>
+
+  <section class="page" id="call_tools" aria-labelledby="tools-title" hidden>
+    <div class="copy">
+      <span class="eyebrow"><i class="chat-icon"></i>Chat features</span>
+      <h1 id="tools-title" tabindex="-1">During<br><em>your call</em></h1>
+      <p>Use translated text messages and save a contact you’d like to meet again</p>
+    </div>
+    <div class="monitor tools-monitor">
+      <div class="frame-mark" aria-hidden="true"></div>
+      <div class="tool-sheet">
+        <i class="sheet-handle"></i>
+        <div class="tool-row"><i class="tool-art translation" aria-hidden="true"><b>A</b><b>あ</b></i><strong>Translated messages</strong></div>
+        <div class="tool-row"><i class="tool-art contacts" aria-hidden="true"><i class="book"><i class="avatar"></i></i></i><strong>Saved contacts</strong></div>
+      </div>
+    </div>
+    <div class="actions"><button class="cta" id="tools-next" data-go="5">See trial details<i class="arrow"></i></button></div>
+  </section>
+
+  <section class="page" id="offer" aria-labelledby="offer-title" hidden>
+    <div class="monitor closed-monitor" role="img" aria-label="Camera off">
+      <div class="frame-mark"></div>
+      <span class="lens"><i class="camera-icon"></i><i class="slash"></i></span>
+    </div>
+    <div class="offer-sheet">
+      <i class="sheet-handle"></i>
+      <div class="offer-badge"><i class="tag-icon"></i><strong id="discount">50% off</strong><span class="offer-clock" role="timer" aria-label="Time remaining"> · <span id="offer-minutes">15</span>:<span id="offer-seconds">00</span></span></div>
+      <h1 id="offer-title" tabindex="-1">Continue to<br><em>CooMeet Premium</em></h1>
+      <p id="email-benefit">Use your email to skip the full sign-up form and see your 3-day trial terms</p>
+      <form id="email-form" novalidate>
+        <label for="email">My email</label>
+        <div class="input-wrap"><i class="mail-icon"></i><input id="email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" enterkeyhint="go" placeholder="you@example.com" aria-describedby="email-benefit email-error"></div>
+        <p id="email-error" class="error" role="alert" hidden></p>
+        <button id="next" type="submit" class="cta"><span>See my trial terms</span><i class="arrow"></i></button>
+      </form>
+    </div>
+  </section>
+</main>
 </body>
 </html>
