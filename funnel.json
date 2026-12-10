@@ -1,6 +1,6 @@
 {
   "id": "coomeet-mobile",
-  "version": "1",
-  "screens": ["hook", "preference", "carousel", "type", "offer"],
-  "questions": ["preference", "type"]
+  "version": "2",
+  "screens": ["clip", "still", "call_guide", "call_tools", "offer"],
+  "questions": []
 }
