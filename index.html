@@ -1,31 +1,113 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#EEF1FF">
-  <meta name="description" content="Coomeet onboarding">
-  <title>Coomeet</title>
+  <meta name="description" content="Private video chats for adults on CooMeet">
+  <title>CooMeet</title>
   <link rel="icon" type="image/svg+xml" href="assets/figma/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=20261017-offer-pop-v21">
+  <link rel="preload" href="assets/final/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="config.js?v=20261017-premium-v18" defer></script>
   <script src="funnel-stream.js?v=2" defer></script>
   <script src="analytics.js?v=20261120-ready" defer></script>
   <script src="redirect.js?v=20261006-login-funnel-v14" defer></script>
-  <script src="app.js?v=20261116-stream" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
-  <main class="phone" aria-label="Coomeet introduction">
-    <header class="header">
-      <a class="brand" href="#1" aria-label="Coomeet home">
-        <img class="brand-logo" src="assets/figma/logo.svg" width="160" height="32" alt="">
-      </a>
-      <span class="online-count" title="Illustrative online count"><i class="online-dot"></i><span id="online">1.2K</span> online</span>
+  <main class="phone">
+    <header>
+      <img class="brand" src="assets/figma/logo.svg" width="148" height="30" alt="CooMeet">
+      <div class="progress" role="progressbar" aria-label="Trial setup" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i></i><i></i><i></i></div>
     </header>
-    <nav class="progress" aria-label="Your progress" hidden></nav>
-    <section id="screen" class="screen" aria-live="polite"></section>
-    <footer id="footer" class="footer"></footer>
+
+    <section id="intro" class="page">
+      <div class="portrait-stage">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="portrait-frame"><img src="assets/intro/portrait.webp" width="600" height="600" fetchpriority="high" alt="A smiling woman in a white cardigan"></div>
+        <div class="camera-stamp" aria-hidden="true"><i></i></div>
+        <i class="spark" aria-hidden="true"></i>
+      </div>
+      <div class="intro-copy">
+        <span class="age">18+</span>
+        <h1 tabindex="-1">Meet verified women <em>face to face</em></h1>
+        <p>Private video chats for adults on CooMeet</p>
+      </div>
+      <div class="actions">
+        <button id="intro-next" class="cta" data-go="3">Explore the trial <i class="arrow"></i></button>
+        <a id="verification-link" class="detail" href="#2">How does verification work?<i></i></a>
+      </div>
+    </section>
+
+    <section id="verification" class="page info-page" hidden>
+      <div class="info-sheet">
+        <div class="art-area shield-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="profile-card"><i></i><b></b></div>
+          <div class="shield-medallion"><i></i></div>
+          <i class="spark"></i>
+        </div>
+        <div class="sheet-copy">
+          <span class="badge blue">Profile checks</span>
+          <h1 tabindex="-1">Who will<br>I <em>meet?</em></h1>
+          <p>CooMeet checks women’s identities before they can join video chats</p>
+        </div>
+      </div>
+      <div class="actions"><button class="cta" id="verification-next" data-go="3">Explore the trial <i class="arrow"></i></button></div>
+    </section>
+
+    <section id="trial_path" class="page path-page" hidden>
+      <div class="path-main">
+        <div class="ticket-stage">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="trial-ticket"><span>3-day trial</span><i aria-hidden="true"></i></div>
+          <i class="spark" aria-hidden="true"></i>
+        </div>
+        <h1 tabindex="-1">Your <em>next steps</em></h1>
+        <ol class="timeline">
+          <li>Enter your email here.</li>
+          <li>Review the 3-day trial on CooMeet.</li>
+          <li>Decide there</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <button class="cta" id="trial-next" data-go="5">Continue to email <i class="arrow"></i></button>
+        <a id="email-reason-link" class="detail" href="#4">Why my email?<i></i></a>
+      </div>
+    </section>
+
+    <section id="email_reason" class="page info-page" hidden>
+      <div class="info-sheet">
+        <div class="art-area mail-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="envelope"><b></b><i></i></div>
+          <i class="spark"></i>
+        </div>
+        <div class="sheet-copy">
+          <span class="badge rose">Registration</span>
+          <h1 tabindex="-1">Why enter my <em>email here?</em></h1>
+          <p>CooMeet uses it for sign-up, so you can skip the full registration form</p>
+        </div>
+      </div>
+      <div class="actions"><button class="cta" id="reason-next" data-go="5">Continue to email <i class="arrow"></i></button></div>
+    </section>
+
+    <section id="offer" class="page offer-page" hidden>
+      <div class="offer-sheet">
+        <div class="offer-strip"><div class="discount"><i class="tag" aria-hidden="true"></i><strong id="offer-title">50% off</strong></div><span class="clock" role="timer" aria-label="Discount time remaining"><i aria-hidden="true"></i><span id="offer-minutes">15</span>:<span id="offer-seconds">00</span></span></div>
+        <div class="offer-copy">
+          <h1 tabindex="-1">Take the short way <em>to your trial</em></h1>
+          <p id="email-benefit">Use your email to skip the full sign-up form and see your 3-day trial terms</p>
+          <form id="email-form" novalidate>
+            <label for="email">My email</label>
+            <div class="input-wrap"><i class="mail-icon" aria-hidden="true"></i><input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" enterkeyhint="go" maxlength="254" aria-describedby="email-benefit email-error" required></div>
+            <p id="email-error" role="alert" hidden></p>
+            <button id="next" type="submit" class="cta"><span>See my trial terms</span><i class="arrow"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
-  <div id="announcement" class="sr-only" role="status"></div>
 </body>
 </html>
